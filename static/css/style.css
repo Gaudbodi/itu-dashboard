@@ -1,0 +1,331 @@
+:root {
+    --white: #ffffff;
+    --blue: #007bff;
+    --blue-dark: #0056b3;
+    --purple: #6f42c1;
+    --purple-light: #e9ecef;
+    --glass-bg: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --text-color: #333;
+    --bg-overlay: rgba(0, 0, 0, 0.4);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--text-color);
+    background-color: #000;
+}
+
+.parallax-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 120%; /* Extra height for movement */
+    background: linear-gradient(var(--bg-overlay), var(--bg-overlay)), 
+                url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop') no-repeat center center;
+    background-size: cover;
+    z-index: -1;
+    transition: transform 0.1s ease-out;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    margin-bottom: 2rem;
+}
+
+header {
+    text-align: center;
+    color: var(--white);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    font-size: 1.1rem;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+/* Toggle Switch Styling */
+.toggle-container {
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    padding: 0.8rem 1.5rem;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+#search-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--white);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+#search-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.search-icon {
+    font-size: 1.2rem;
+    margin-left: 1rem;
+    color: var(--white);
+    opacity: 0.7;
+}
+
+.toggle-btn {
+    position: relative;
+    width: 400px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    border: 1px solid var(--glass-border);
+    overflow: hidden;
+}
+
+.toggle-slider {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    background: var(--white);
+    border-radius: 25px;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 1;
+}
+
+.toggle-label {
+    flex: 1;
+    text-align: center;
+    z-index: 2;
+    font-weight: 700;
+    color: var(--white);
+    transition: color 0.3s;
+}
+
+.toggle-label.active {
+    color: var(--blue);
+}
+
+.toggle-btn.switched .toggle-slider {
+    transform: translateX(100%);
+}
+
+.toggle-btn.switched .toggle-label[data-type="itu-t"] {
+    color: var(--white);
+}
+
+.toggle-btn.switched .toggle-label[data-type="itu-r"] {
+    color: var(--blue);
+}
+
+/* Main Content Styles */
+#main-content {
+    min-height: 400px;
+}
+
+#loader {
+    text-align: center;
+    color: var(--white);
+    font-weight: 600;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid var(--white);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.hidden {
+    display: none;
+}
+
+/* Year Groups Grid */
+.year-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.year-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    transition: transform 0.3s;
+}
+
+.year-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.year-card h3 {
+    color: var(--white);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--blue);
+    padding-bottom: 0.5rem;
+    display: inline-block;
+}
+
+.res-list {
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+.res-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.res-list::-webkit-scrollbar-thumb {
+    background: var(--glass-border);
+    border-radius: 5px;
+}
+
+.res-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.8rem;
+    margin-bottom: 0.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+}
+
+.res-btn:hover {
+    background: var(--blue);
+    border-color: var(--white);
+}
+
+/* Mapping Section */
+#mapping-section {
+    color: var(--white);
+}
+
+#mapping-section h2 {
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.section-desc {
+    margin-bottom: 2rem;
+    opacity: 0.9;
+    font-weight: 600;
+}
+
+.mapping-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.mapping-item {
+    padding: 1.5rem;
+}
+
+.mapping-item h3 {
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.mapping-meta {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.8;
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+
+.mapping-list {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+.accent-purple {
+    border-left: 5px solid var(--purple);
+}
+
+.accent-blue {
+    border-left: 5px solid var(--blue);
+}
+
+footer {
+    text-align: center;
+    color: var(--white);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    .toggle-btn {
+        width: 100%;
+    }
+    
+    header h1 {
+        font-size: 1.8rem;
+    }
+}

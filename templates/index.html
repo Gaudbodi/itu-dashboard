@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCA | ITU Resolutions Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="parallax-bg" id="parallax-bg"></div>
+    
+    <div class="container">
+        <header>
+            <div class="glass-card header-card">
+                <h1>ITU Resolutions Dashboard</h1>
+                <p>National Communications Authority (NCA) - Resolution Tracking</p>
+            </div>
+        </header>
+
+        <nav>
+            <div class="toggle-container glass-card">
+                <div class="toggle-btn" id="toggle-btn">
+                    <div class="toggle-slider" id="toggle-slider"></div>
+                    <span class="toggle-label active" data-type="itu-t">ITU-T Resolutions</span>
+                    <span class="toggle-label" data-type="itu-r">ITU-R Resolutions</span>
+                </div>
+            </div>
+            <div class="search-container glass-card">
+                <input type="text" id="search-input" placeholder="Search resolutions by name or number..." aria-label="Search resolutions">
+                <div class="search-icon">🔍</div>
+            </div>
+        </nav>
+
+        <main id="main-content">
+            <!-- Dynamic Content will be injected here -->
+            <div id="loader" class="glass-card">
+                <div class="spinner"></div>
+                <p>Fetching latest resolutions...</p>
+            </div>
+            
+            <section id="year-section" class="hidden">
+                <div id="year-groups"></div>
+            </section>
+
+            <section id="mapping-section" class="glass-card">
+                <h2>2024 Resolution Mapping</h2>
+                <p class="section-desc">African Telecommunications Union (ATU) Strategic Priorities - WTSA-24 Outcomes</p>
+                <div class="mapping-grid">
+                    <div class="mapping-item glass-card accent-purple">
+                        <h3>Strategic Coordination with SGs & TSAG</h3>
+                        <p class="mapping-meta">SG structure, leadership, and participation.</p>
+                        <div class="mapping-list">
+                            <span>Res 1, 2, 18, 20, 22, 31, 32, 34, 40, 43, 44, 54, 60, 61, 62, 67, 68, 69, 83, 85, 87, 99, 108</span>
+                        </div>
+                    </div>
+                    <div class="mapping-item glass-card accent-blue">
+                        <h3>Collaboration with RTOs</h3>
+                        <p class="mapping-meta">Inter-regional cooperation and harmonization.</p>
+                        <div class="mapping-list">
+                            <span>Res 7, 11, 18, 22, 32, 40, 43, 44, 54, 58, 60, 61, 62, 64, 74, 83</span>
+                        </div>
+                    </div>
+                    <div class="mapping-item glass-card accent-purple">
+                        <h3>Capacity Building via Groups</h3>
+                        <p class="mapping-meta">Training and technical development.</p>
+                        <div class="mapping-list">
+                            <span>Res 11, 22, 32, 40, 43, 44, 47, 54, 58, 60, 61, 62, 64, 74, 107</span>
+                        </div>
+                    </div>
+                    <div class="mapping-item glass-card accent-blue">
+                        <h3>WTSA Resolution Dashboard</h3>
+                        <p class="mapping-meta">Monitoring, reporting, and follow-up.</p>
+                        <div class="mapping-list">
+                            <span>Res 1, 2, 7, 31, 32, 40, 43, 44, 54, 58, 60, 61, 62, 83, 99, 108</span>
+                        </div>
+                    </div>
+                    <div class="mapping-item glass-card accent-purple">
+                        <h3>Strategy Development</h3>
+                        <p class="mapping-meta">National strategies and institutional strengthening.</p>
+                        <div class="mapping-list">
+                            <span>Res 11, 22, 32, 40, 43, 44, 47, 54, 58, 60, 61, 62, 64, 74, 75, 76, 78, 79, 85, 86, 89, 91, 95, 96, 97, 98, 100-108</span>
+                        </div>
+                    </div>
+                    <div class="mapping-item glass-card accent-blue">
+                        <h3>Regional Standardization Strategy</h3>
+                        <p class="mapping-meta">Harmonization and emerging tech alignment.</p>
+                        <div class="mapping-list">
+                            <span>Res 20, 29, 47, 48, 49, 50, 52, 58, 60, 61, 64, 65, 69, 70, 72, 73, 76, 77, 78, 79, 84, 88, 92, 93, 94, 96, 98, 104, 105, 106</span>
+                        </div>
+                    </div>
+                    <div class="mapping-item glass-card accent-purple">
+                        <h3>Women in Standardization</h3>
+                        <p class="mapping-meta">Gender inclusion and equitable participation.</p>
+                        <div class="mapping-list">
+                            <span>Res 55, 44, 74, 107</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="glass-card">
+            <p>&copy; 2026 National Communications Authority (NCA). All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
